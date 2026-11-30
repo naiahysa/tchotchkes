@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>catalog</title>
+    <link rel="stylesheet" href="main-style.css">
+
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">
+            <img src="Images/logo.png" alt="tchotchkes logo">
+        </a>
+
+    <nav>
+         <a href="index.html">Home ★</a>
+        <a href="contactus.html">Contact Us ★</a>
+        <a href="products.html">Products ★</a>
+        <a href="membership.html">Membership ★</a>
+    </nav>
+    
+    </header>
+
+    <h1 class="prdct"> ✿PRODUCT CATEGORIES✿ </h1>
+
+    <section class="categories">
+    
+    <input type="text" id="searchbox" placeholder="Search products...">
+
+    <div class="productgrid">
+
+
+        <div class="products" data-info="All things anime related, whether it be figurines, plushies or keychains. Prices start at ₱250">
+            <img class="anime" src="Images/anime.jpg"Anime Collectibles">
+            <h2> ANIME </h2>
+        </div>
+
+
+        <div class="products" data-info="Official Popmart products. from Hironos to Labubus. Prices start at ₱600">
+            <img class="popmart" src="Images/popmart.jpg" alt="Popmart Products">
+            <h2> POPMART </h2>
+        </div>
+
+
+        <div class="products" data-info="A little angel who's always by your side. Prices start at ₱500">
+            <img class="sonny" src="Images/sonny.jpg" alt="Sonny Angels">
+            <h2> SONNY ANGEL </h2>
+        </div>
+
+
+        <div class="products" data-info="Curious little creatures that live in corners. Prices start at ₱500">
+            <img class="smiski" src="Images/smiski.jpg" alt="Smiskis">
+            <h2> SMISKI </h2>
+        </div>
+
+
+        <div class="products" data-info="All things Sanrio, discover Hello Kitty and her friends. Prices start at ₱250">
+            <img class="sanrio" src="Images/sanrio.jpg" alt="Sanrio Products">
+            <h2> SANRIO </h2>
+        </div>
+
+
+        <div class="products" data-info="Find other Collectibles from Calico Critters and more!">
+            <img class="calico" src="Images/calico.jpg" alt="Other Collectibles">
+            <h2> OTHERS </h2>
+        </div>
+
+
+    </div>
+
+    <p id="noResults" class="noresults">No products found.</p>
+       
+    </section>
+
+    </section>
+    <footer id="contact">
+        <section class="foot">
+        <div class="footname">
+             <h1> ꒰১ tchotchkes ໒꒱ </h1>
+        </div>
+
+        <div class="cont">
+            <h3> Contact Us ☏ </h3>
+            <p> Email: tchotchkes@gmail.com </p>
+            <p> Instagram: @tchotchkes</p>
+            <p> Number: 6767-6767 </p>
+        </div>
+
+
+        <div class="link">
+            <h3> Quick Links ✶ </h3>
+               <a href="index.html">Home </a>
+               <a href="contactus.html">Contact Us </a>
+               <a href="products.html">Products★</a>
+               <a href="membership.html">Membership </a>
+
+        </div>
+
+        <div class="footcopy"> © 2026 tchotchkes. All rights reserved. </div>
+
+        </section>
+
+    </footer>
+
+    <div class="info" id="info">
+    <div class="infobox">
+        <button class="infoclose" id="closeinfo"> X </button>
+        <h2 id="ProductTitle"></h2>
+        <p id="Productinfo"></p>
+    </div>
+
+</div>
+
+<script>
+    const cards = document.querySelectorAll(".products");
+    const searchbox = document.getElementById("searchbox");
+    const noResults = document.getElementById("noResults");
+
+   searchbox.addEventListener("input", () => {
+    const term = searchbox.value.toLowerCase().trim();
+    let shown = 0;
+
+    cards.forEach(card => {
+        const name = card.querySelector("h2").textContent.toLowerCase();
+        const match = name.includes(term);
+
+        card.style.display = match ? "" : "none";
+        if (match) shown++;
+    });
+
+    noResults.style.display = shown > 0 ? "none" : "block";
+    });
+
+    const info = document.getElementById("info");
+    const ProductTitle = document.getElementById("ProductTitle");
+    const Productinfo = document.getElementById("Productinfo");
+
+    document.querySelectorAll(".products").forEach(card => {
+        card.addEventListener("click", () => {
+            ProductTitle.textContent = card.querySelector("h2").textContent;
+            Productinfo.textContent = card.dataset.info;
+            info.classList.add("open");
+        });
+    });
+
+    document.getElementById("closeinfo").addEventListener("click", () => {
+        info.classList.remove("open");
+    });
+
+    info.addEventListener("click", (e) => {
+        if (e.target === info) info.classList.remove("open");
+    });
+    
+</script>
+
+</body>
+
+
+</html>

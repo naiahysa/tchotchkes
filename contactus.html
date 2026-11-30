@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>contact</title>
+    <link rel="stylesheet" href="main-style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">
+            <img src="Images/logo.png" alt="tchotchkes logo">
+        </a>
+
+    <nav>
+         <a href="index.html">Home ★</a>
+        <a href="contactus.html">Contact Us ★</a>
+        <a href="products.html">Products ★</a>
+        <a href="membership.html">Membership ★</a>
+    </nav>
+
+    </header>
+      
+    <h1 class="abt"> 𑄝੭ ABOUT tchotchkes 𑄝੭ </h1>
+    <h3 class="abtus"> tchotchkes is an e-commerce website that sells trinkets and collectibles for an affordable price that ships worldwide ✈︎ </h3>
+
+    <section class="contact">
+        <h2 class="callus"> ☏ Contact Us ☏ </h2> 
+        
+        <div class="socials">
+    <div class="socialbox">
+        <h3> ✉ Email </h3>
+        <a href="mailto:tchotchkes@gmail.com">tchotchkes@gmail.com</a>
+    </div>
+
+    <div class="socialbox">
+        <h3> 𖦹 Instagram </h3>
+        <a href="https://instagram.com/tchotchkes" target="_blank">@tchotchkes</a>
+    </div>
+
+    <div class="socialbox">
+        <h3> ✆ Number </h3>
+        <a href="tel:67676767">6767-6767</a>
+    </div>
+
+    </div>
+
+         <form id="contactform" novalidate>
+            <h2 class="formtitle">♡ send us a message ♡</h2>
+            <label for="fname"> First Name </label>
+            <input type="text" id="fname">
+            <small class="error" id="fnameError"></small>
+
+            <label for="lname"> Last Name </label>
+            <input type="text" id="lname">
+            <small class="error" id="lnameError"></small>
+
+            <label for="cmail"> Email Address </label>
+            <input type="email" id="cmail">
+            <small class="error" id="emailError"></small>
+
+            <label for="message"> Message </label>
+            <textarea id="message" rows="5"></textarea>
+            <small class="error" id="messageError"></small>
+
+           <label class="joinbox">
+           <input type="checkbox" id="join"> ꒰১ sign me up for the tchotchkes membership ໒꒱
+           </label>
+
+           <button type="submit" class="btn"> Send </button>
+           <p id="done" class="done"></p>
+
+        </form>
+
+    </section>
+    <footer id="contact">
+        <section class="foot">
+        <div class="footname">
+             <h1> ꒰১ tchotchkes ໒꒱ </h1>
+        </div>
+
+        <div class="cont">
+            <h3> Contact Us ☏ </h3>
+            <p> Email: tchotchkes@gmail.com </p>
+            <p> Instagram: @tchotchkes</p>
+            <p> Number: 6767-6767 </p>
+        </div>
+
+
+        <div class="link">
+            <h3> Quick Links ✶ </h3>
+               <a href="index.html">Home </a>
+               <a href="contactus.html">Contact Us </a>
+               <a href="products.html">Products★</a>
+               <a href="membership.html">Membership </a>
+
+        </div>
+
+        <div class="footcopy"> © 2026 tchotchkes. All rights reserved. </div>
+
+        </section>
+
+    </footer>
+    
+<script>
+    const form = document.getElementById("contactform");
+
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const firstname = document.getElementById("fname").value.trim();
+        const lastname = document.getElementById("lname").value.trim();
+        const email = document.getElementById("cmail").value.trim();
+        const message = document.getElementById("message").value.trim();
+        const join = document.getElementById("join").checked;
+
+        document.querySelectorAll(".error").forEach(el => el.textContent = "");
+        const done = document.getElementById("done");
+        done.textContent = "";
+
+        let valid = true;
+
+        if (firstname === "") {
+            document.getElementById("fnameError").textContent = "Please enter your first name.";
+            valid = false;
+        }
+
+        if (lastname === "") {
+            document.getElementById("lnameError").textContent = "Please enter your last name.";
+            valid = false;
+        }
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email)) {
+            document.getElementById("emailError").textContent = "Please enter a valid email address.";
+            valid = false;
+        }
+
+        if (message.length < 5 ) {
+            document.getElementById("messageError").textContent = "Message must be at least 5 characters";
+            valid = false;
+        }
+
+        if (valid) {
+            done.textContent = join
+                ? "Thank you, " + firstname + "! Your message was sent and you're now a member ☘︎"
+                : "Thank you, " + firstname + "! Your message has been sent ☘︎";
+            form.reset();
+        }
+    });
+</script>
+
+</body>
+
+</html>
